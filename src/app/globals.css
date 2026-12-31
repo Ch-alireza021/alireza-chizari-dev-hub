@@ -75,20 +75,31 @@ select {
   justify-content: space-between;
   gap: 14px;
 }
-.brand {
-  font-size: 0.92rem;
-  font-weight: 800;
-  gap: 10px;
+.wordmark {
+  display: block;
+  width: clamp(100px, 13vw, 154px);
+  color: #fff;
+}
+[data-theme="light"] .wordmark {
+  color: #030319;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  color: var(--fg);
+  font-weight: 600;
   white-space: nowrap;
 }
-.brand span {
-  display: grid;
-  place-items: center;
-  background: var(--action);
-  color: white;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+.signature .wordmark {
+  width: clamp(86px, 10vw, 116px);
+}
+[data-theme="light"] .signature {
+  background: white;
+  border-color: var(--border);
 }
 .nav {
   gap: 4px;

@@ -1,6 +1,7 @@
 "use client";
 
-import { CodeXml, Globe2, Menu, Moon, Sun } from "lucide-react";
+import { Globe2, Menu, Moon, Sun } from "lucide-react";
+import { Wordmark } from "./wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -16,11 +17,8 @@ function Header({ locale }: { locale: Locale }) {
   return (
     <header className="top">
       <div className="container header">
-        <Link className="brand" href={href(locale)}>
-          <span>
-            <CodeXml size={19} />
-          </span>
-          {profile.name[locale]}
+        <Link className="brand" href={href(locale)} aria-label={profile.name[locale]}>
+          <Wordmark />
         </Link>
         <nav
           id="primary-nav"
@@ -46,11 +44,11 @@ function Header({ locale }: { locale: Locale }) {
         </nav>
         <div className="controls">
           <Link
-            aria-label={target === "en" ? "English" : "فارسی"}
+            aria-label={target === "en" ? "EN English" : "فارسی"}
             href={pathname.replace(/^\/(en|fa)(?=\/|$)/, "/" + target)}
           >
             <Globe2 size={15} />
-            {target === "en" ? "EN" : "?????"}
+            {target === "en" ? "EN" : "فارسی"}
           </Link>
           <button
             aria-label={locale === "fa" ? "تغییر پوسته" : "Toggle theme"}
@@ -95,7 +93,10 @@ export function Shell({
             {children}
           </main>
           <footer className="container footer">
-            <span>{profile.name[locale]}</span>
+            <Link className="signature" href={href(locale)} dir="ltr" lang="en"
+              aria-label={`Built by ${profile.name.en}`}>
+              Built by <Wordmark />
+            </Link>
             <Link href={href(locale, "contact")}>{copy[locale].nav[6]}</Link>
           </footer>
         </div>

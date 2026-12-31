@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#792ee4"/><path d="m23 22-10 10 10 10m18-20 10 10-10 10M36 17l-8 30" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="217 183 500 259">
+  <defs>
+    <linearGradient id="fold" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop stop-color="#963aff"/><stop offset=".45" stop-color="#3107a4"/>
+      <stop offset=".7" stop-color="#3437e9"/><stop offset="1" stop-color="#00d9fa"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0%" y1="65%" x2="100%" y2="35%">
+      <stop stop-color="#38008f"/><stop offset=".26" stop-color="#8d28fc"/>
+      <stop offset=".46" stop-color="#bf50fc"/><stop offset=".76" stop-color="#7940fe"/>
+      <stop offset="1" stop-color="#00d5fc"/>
+    </linearGradient>
+    <linearGradient id="rise" x2="20%" y2="100%">
+      <stop stop-color="#dc60fd"/><stop offset="1" stop-color="#8c2aff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M398 243 448 208 493 281 550 264C495 298 519 371 582 371H713L674 432H572Q499 432 463 362Z"/>
+  <path fill="url(#cross)" d="M293 441H318Q335 441 352 428L538 276Q557 259 588 259H681L717 200H588Q527 200 478 258L310 399Z"/>
+  <path fill="url(#rise)" d="M217 441 355 215Q374 183 400 183H411Q435 183 448 208Q429 211 414 238L293 441Z"/>
+</svg>
