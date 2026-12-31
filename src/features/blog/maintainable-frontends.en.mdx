@@ -1,0 +1,15 @@
+## Organize by responsibility
+
+Start with the capabilities people use. In this site, projects, components, and the playground each own their data and interaction logic. A route composes those features and defines the public URL.
+
+## Keep state near its consumers
+
+A search field and its results belong in the same feature. Promote state when multiple routes need it, as with the site theme. Search, filters, and editor drafts have different lifetimes and can be kept independently.
+
+## Use boundaries that match the work
+
+Render content on the server when it is available at build time. Add a client boundary when users interact with a browser API or change state. Run visitor code in an isolated sandbox, and keep the surrounding application responsible for drafts and navigation.
+
+## Verify the public entry points
+
+Check direct visits to detail pages, keyboard navigation, and the reading order in both languages. These checks cover how people encounter the site in practice.
