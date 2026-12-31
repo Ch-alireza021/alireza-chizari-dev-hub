@@ -1,3 +1,4 @@
+import { Resume } from "@/features/portfolio/resume";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { hasLocale } from "next-intl";
@@ -57,17 +58,18 @@ function findPage(locale: string, path: string[]) {
       project?.name[locale] ??
       component?.name[locale] ??
       article?.name[locale] ??
-      t.nav[index],
+      (kind === "about" ? t.aboutTitle : t.nav[index]),
   };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, path } = await params;
   if (!hasLocale(locales, locale)) notFound();
-  const { title } = findPage(locale, path);
+  const { title, kind } = findPage(locale, path);
   const route = path.join("/");
   return {
     title,
+    description: kind === "about" ? copy[locale].aboutDescription : undefined,
     alternates: {
       canonical: href(locale, route),
       languages: { en: href("en", route), fa: href("fa", route) },
@@ -173,25 +175,7 @@ export default async function Page({ params }: Props) {
       </>
     );
   } else if (kind === "about") {
-    content = (
-      <div className="prose">
-        <h2>{profile.name[locale]}</h2>
-        <p>{profile.role[locale]}</p>
-        <p>{t.aboutDescription}</p>
-        <div className="tags">
-          {["React", "Next.js", "TypeScript", "Node.js"].map((skill) => (
-            <span key={skill}>{skill}</span>
-          ))}
-        </div>
-        {profile.resume && (
-          <p>
-            <a className="button" href={profile.resume}>
-              {fa ? "دانلود رزومه" : "Download résumé"}
-            </a>
-          </p>
-        )}
-      </div>
-    );
+    return <Resume locale={locale} />;
   } else {
     const links = [
       [profile.email && "mailto:" + profile.email, fa ? "ایمیل" : "Email"],

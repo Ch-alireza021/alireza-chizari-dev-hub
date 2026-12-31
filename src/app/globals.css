@@ -533,3 +533,144 @@ h3 {
     padding-block: 34px;
   }
 }
+
+.resume {
+  --lavender: #e2a4ff;
+  display: grid;
+  grid-template-columns: minmax(225px, 25%) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  max-width: 1090px;
+  margin: clamp(36px, 5vw, 76px) auto 90px;
+}
+[data-theme="light"] .resume {
+  --lavender: #7726ac;
+}
+.resume aside {
+  border-inline-end: 1px solid var(--border);
+  padding-inline-end: 24px;
+}
+.resume-sidebar {
+  position: sticky;
+  top: 105px;
+}
+.resume-sidebar > p {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 800;
+}
+.resume-sidebar > span {
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+.resume-links {
+  display: flex;
+  gap: 20px;
+  margin-block: 18px;
+  color: var(--lavender);
+}
+.resume-links a:hover {
+  color: var(--fg);
+}
+.resume-nav {
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+  padding-top: 28px;
+}
+.resume-nav p {
+  text-transform: uppercase;
+  font-size: .83rem;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+.resume:lang(en) .resume-nav p {
+  letter-spacing: .12em;
+}
+.resume-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-inline-start: 3px solid transparent;
+  padding-inline-start: 12px;
+  margin-block: 18px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.resume-nav a[aria-current], .resume-nav a:hover {
+  color: var(--fg);
+  font-weight: 700;
+  border-color: var(--lavender);
+}
+.resume-nav a[aria-current] span, .resume article span, .resume strong {
+  color: var(--lavender);
+}
+.resume article {
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+}
+.resume:lang(fa) article {
+  line-height: 2;
+}
+.resume h1, .resume h2 {
+  font-weight: 800;
+  line-height: 1.3;
+}
+.resume h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-bottom: 18px;
+}
+.resume article > p {
+  font-size: 1.12em;
+}
+.resume section {
+  margin-top: 2em;
+  scroll-margin-top: 100px;
+}
+.resume h2 {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.48em;
+  margin-bottom: 10px;
+}
+.resume h2 span {
+  font-size: .63em;
+}
+.resume p + p {
+  margin-top: 1em;
+}
+.resume blockquote {
+  border-inline-start: 4px solid var(--lavender);
+  padding-inline-start: 1.2em;
+  font-size: 1.24em;
+  margin-top: 2em;
+}
+.resume:lang(en) blockquote {
+  font-style: italic;
+}
+@media (max-width: 760px) {
+  .resume {
+    display: block;
+    margin-block: 28px 56px;
+  }
+  .resume aside {
+    border: 0;
+    padding: 0;
+    margin-bottom: 28px;
+  }
+  .resume-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .resume-nav p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .resume-nav a {
+    font-size: .84rem;
+    gap: 6px;
+    margin: 0;
+    padding-inline-start: 6px;
+  }
+}
