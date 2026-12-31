@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 export const Editor = dynamic(
-  () => import("./editor").then((module) => module.Editor),
+  () => import("./workspace"),
   {
     ssr: false,
   },

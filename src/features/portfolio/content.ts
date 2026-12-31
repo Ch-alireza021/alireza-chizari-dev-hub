@@ -51,8 +51,8 @@ export const copy = {
     projectDescription:
       "Explore the portfolio and the interactive tools built for this developer hub.",
     componentDescription:
-      "Browse reusable React components, inspect their source, and try them in the playground.",
-    playgroundDescription: "Write and run code in your browser.",
+      "Pick a React component, edit its TypeScript source and see the result live.",
+    playgroundDescription: "Edit a ready-made component or start a project in the free editor.",
     blogDescription: "Notes on building and maintaining web applications.",
     aboutDescription:
       "I’m Alireza Chizari, a Full-Stack Developer specializing in React.js and Next.js, with over three years of professional experience building enterprise web applications at a national scale.",
@@ -91,8 +91,8 @@ export const copy = {
     projectDescription:
       "با ساختار پورتفولیو و ابزارهای تعاملی این مجموعه آشنا شوید.",
     componentDescription:
-      "کامپوننت‌های قابل استفادهٔ React را مرور کنید، کدشان را ببینید و آن‌ها را اجرا کنید.",
-    playgroundDescription: "کد را در مرورگر بنویسید و اجرا کنید.",
+      "یک کامپوننت React انتخاب کنید، کد TypeScript آن را تغییر دهید و نتیجه را همان‌جا ببینید.",
+    playgroundDescription: "یک نمونهٔ آماده را تغییر دهید و نتیجه را زنده ببینید یا با ویرایشگر آزاد شروع کنید.",
     blogDescription: "یادداشت‌هایی دربارهٔ ساخت و نگهداری برنامه‌های وب.",
     aboutDescription:
       "من علیرضا چیذری هستم، توسعه‌دهنده Full-Stack با تمرکز بر React.js و Next.js و بیش از سه سال تجربه حرفه‌ای در طراحی و توسعه سامانه‌های تحت وب در مقیاس ملی.",

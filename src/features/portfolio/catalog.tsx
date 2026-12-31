@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Braces, CodeXml, Layers3 } from "lucide-react";
+import { ArrowUpRight, CodeXml, Layers3 } from "lucide-react";
 import { copy, href, projects, type Locale } from "./content";
-import { components } from "@/features/components/registry";
+import { Gallery } from "@/features/components/gallery";
 
 export function Catalog({
   locale,
@@ -16,7 +16,8 @@ export function Catalog({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [technology, setTechnology] = useState("");
-  const items = kind === "projects" ? projects : components;
+  if (kind === "components") return <Gallery locale={locale} />;
+  const items = projects;
   const categories = [...new Set(items.map((item) => item.category))];
   const technologies = [...new Set(projects.flatMap((item) => item.stack))];
   const results = items.filter((item) => {
@@ -79,13 +80,7 @@ export function Catalog({
             href={href(locale, kind + "/" + item.id)}
           >
             <div className={"project-art art-" + (index % 3)}>
-              {kind === "components" ? (
-                <Braces />
-              ) : index === 0 ? (
-                <Layers3 />
-              ) : (
-                <CodeXml />
-              )}
+              {index === 0 ? <Layers3 /> : <CodeXml />}
             </div>
             <h3>
               {item.name[locale]}{" "}

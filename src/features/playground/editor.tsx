@@ -23,10 +23,12 @@ import {
 const draftKey = "chizari-playground-v1";
 
 function Workbench({
+  storageKey,
   id,
   locale,
   reset,
 }: {
+  storageKey: string;
   id: TemplateId;
   locale: Locale;
   reset: () => void;
@@ -53,11 +55,11 @@ function Workbench({
             file.code,
           ]),
         );
-        localStorage.setItem(draftKey, JSON.stringify({ id, files }));
+        localStorage.setItem(storageKey, JSON.stringify({ id, files }));
       } catch {}
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [id, sandpack.files]);
+  }, [id, sandpack.files, storageKey]);
 
   async function copyToClipboard(text: string) {
     try {
@@ -189,6 +191,9 @@ export function Editor({
   sources: Files;
 }) {
   const { resolvedTheme } = useTheme();
+  const component = new URLSearchParams(location.search).get("component");
+  const original =
+    component && Object.hasOwn(sources, component) ? sources[component] : null;
   const [state, setState] = useState<{
     id: TemplateId;
     files: Files;
@@ -197,19 +202,21 @@ export function Editor({
     const hash = location.hash.startsWith("#code=")
       ? location.hash.slice(6)
       : "";
-    const component = new URLSearchParams(location.search).get("component");
     try {
       const shared =
         hash.length > 0 && hash.length <= shareLimit
           ? readDraft(decodeURIComponent(hash), shareLimit)
           : null;
-      const source =
-        component && Object.hasOwn(sources, component)
-          ? sources[component]
-          : null;
+      let source = original;
+      if (original) {
+        try {
+          source =
+            localStorage.getItem("component-draft:" + component) ?? original;
+        } catch {}
+      }
       const draft =
         shared ??
-        (source
+        (source !== null
           ? { id: "react-ts" as const, files: { "/App.tsx": source } }
           : readDraft(localStorage.getItem(draftKey) ?? ""));
       if (draft) return { ...draft, revision: 0 };
@@ -262,9 +269,18 @@ export function Editor({
         }}
       >
         <Workbench
+          storageKey={original ? draftKey + ":" + component : draftKey}
           id={state.id}
           locale={locale}
-          reset={() => choose(state.id)}
+          reset={() =>
+            original && state.id === "react-ts"
+              ? setState({
+                  ...state,
+                  files: { "/App.tsx": original },
+                  revision: state.revision + 1,
+                })
+              : choose(state.id)
+          }
         />
       </SandpackProvider>
     </>

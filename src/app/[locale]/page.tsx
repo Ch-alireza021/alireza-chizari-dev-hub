@@ -113,7 +113,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <section className="hero">
         <div>
-          <p className="eyebrow" lang="en"><bdi>WRITE • IMPROVE • BUILD BETTER</bdi></p>
+          <p className="eyebrow" lang="en">
+            <bdi>WRITE • IMPROVE • BUILD BETTER</bdi>
+          </p>
           <h1>
             {t.greeting}
             <br />
@@ -127,6 +129,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <Link className="button primary" href={href(locale, "projects")}>
               {t.explore}
               <ArrowUpRight size={17} />
+            </Link>
+            <Link className="button" href={href(locale, "components")}>
+              <Braces size={17} />
+              {t.gallery}
             </Link>
             {profile.resume ? (
               <a className="button" href={profile.resume}>
@@ -155,14 +161,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
       <div className="quick-grid">
         {overview.map(({ path, label, value, icon: Icon }) => (
-          <Link
-            key={label}
-            href={href(locale, path)}
-            className="panel quick"
-          >
+          <Link key={label} href={href(locale, path)} className="panel quick">
             <Icon size={27} aria-hidden="true" />
             <span>
-              <strong><bdi>{value}</bdi></strong>
+              <strong>
+                <bdi>{value}</bdi>
+              </strong>
               <small>{label}</small>
             </span>
           </Link>

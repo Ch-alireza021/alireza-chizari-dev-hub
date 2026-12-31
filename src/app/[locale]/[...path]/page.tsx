@@ -121,6 +121,7 @@ export default async function Page({ params }: Props) {
   } else if (component) {
     content = (
       <ComponentDetail
+        key={component.id}
         id={component.id}
         source={await componentSource(component.id)}
         locale={locale}
@@ -202,7 +203,12 @@ export default async function Page({ params }: Props) {
   }
   return (
     <section className="page">
-      <h1>{title}</h1>
+      {component && (
+        <Link className="library-back" href={href(locale, "components")}>
+          {fa ? "→ بازگشت به کتابخانه" : "← Component library"}
+        </Link>
+      )}
+      <h1>{kind === "components" && !component ? t.gallery : title}</h1>
       {content}
     </section>
   );
