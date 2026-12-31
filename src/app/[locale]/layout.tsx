@@ -17,7 +17,7 @@ export async function generateMetadata({
   if (!hasLocale(locales, locale)) notFound();
   const description =
     locale === "fa"
-      ? "پورتفولیو، کتابخانهٔ کامپوننت و محیط کدنویسی علیرضا چیزری."
+      ? "پورتفولیو، کتابخانهٔ کامپوننت و محیط کدنویسی علیرضا چیذری."
       : "Alireza Chizari’s portfolio, React component library, and browser code playground.";
   return {
     metadataBase: siteUrl,
