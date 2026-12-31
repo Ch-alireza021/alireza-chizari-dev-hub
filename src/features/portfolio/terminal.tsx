@@ -11,7 +11,7 @@ export function Terminal({ locale }: { locale: Locale }) {
     whoami: profile.name[locale] + " · " + profile.role[locale],
     about: copy[locale].aboutDescription,
     skills: "React · Next.js · TypeScript · Node.js",
-    experience: copy[locale].aboutDescription,
+    experience: copy[locale].experience,
     projects: "/" + locale + "/projects",
     components: "/" + locale + "/components",
     contact: "/" + locale + "/contact",
@@ -26,15 +26,23 @@ export function Terminal({ locale }: { locale: Locale }) {
       </div>
       <div className="terminal-body">
         <p>
-          <span className="prompt">❯</span> whoami
+          <span className="prompt">$ whoami</span>
         </p>
         <p>
           {profile.name[locale]} · {profile.role[locale]}
         </p>
         <p>
-          <span className="prompt">❯</span> help
+          <span className="prompt">$ skills</span>
         </p>
-        <p>{responses.help}</p>
+        <p>{responses.skills}</p>
+        <p>
+          <span className="prompt">$ projects</span>
+        </p>
+        <p>
+          <a href={responses.projects}>
+            {locale === "fa" ? "مشاهدهٔ پروژه‌ها" : "› View projects"}
+          </a>
+        </p>
         <div role="log">
           {history.map((line, index) => (
             <p key={index}>{line}</p>
