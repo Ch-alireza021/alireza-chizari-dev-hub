@@ -134,12 +134,37 @@ export default async function Page({ params }: Props) {
         {fa ? <ArticleFa /> : <ArticleEn />}
       </div>
     );
-  } else if (kind === "projects" || kind === "components") {
+  } else if (kind === "components") {
+    return (
+      <section className="showcase">
+        <div className="showcase-intro">
+          <div>
+            <h1>
+              {fa ? (
+                <>
+                  کتابخانه <span>کامپوننت‌ها</span>
+                </>
+              ) : (
+                <>
+                  Component <span>library</span>
+                </>
+              )}
+            </h1>
+            <p>
+              {fa
+                ? "کامپوننت‌ها را جستجو کنید، کد را تغییر دهید و نتیجه را زنده ببینید."
+                : t.componentDescription}
+            </p>
+          </div>
+          <div className="code-stack" aria-hidden="true" />
+        </div>
+        <Catalog locale={locale} kind="components" />
+      </section>
+    );
+  } else if (kind === "projects") {
     content = (
       <>
-        <p className="muted">
-          {kind === "projects" ? t.projectDescription : t.componentDescription}
-        </p>
+        <p className="muted">{t.projectDescription}</p>
         <Catalog locale={locale} kind={kind} />
       </>
     );
@@ -208,7 +233,7 @@ export default async function Page({ params }: Props) {
           {fa ? "→ بازگشت به کتابخانه" : "← Component library"}
         </Link>
       )}
-      <h1>{kind === "components" && !component ? t.gallery : title}</h1>
+      <h1>{title}</h1>
       {content}
     </section>
   );

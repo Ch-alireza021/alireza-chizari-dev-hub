@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("pages through the gallery and resets the page on search", async ({
   page,
 }) => {
-  await page.goto("/fa/components");
+  await page.goto("/fa/components?react");
   const cards = page.locator(".library-item");
   await expect(cards).toHaveCount(12);
   const ids = new Set<string>();
@@ -23,7 +23,7 @@ test("pages through the gallery and resets the page on search", async ({
   await expect(cards).toHaveCount(1);
   await expect(cards).toContainText("سبد خرید");
   await page.getByRole("searchbox").clear();
-  await page.locator(".page-controls select").selectOption("24");
+  await page.getByLabel("در هر صفحه").selectOption("24");
   await expect(cards).toHaveCount(24);
 });
 
@@ -59,7 +59,7 @@ test("edits a component locally, recovers from syntax errors and resets", async 
 
 test("finds form by Persian and English names on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/fa/components");
+  await page.goto("/fa/components?react");
   for (const query of ["فرم تماس", "contact form"]) {
     await page.getByRole("searchbox").fill(query);
     await expect(page.locator(".library-item")).toHaveCount(1);

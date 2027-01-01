@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 export default function GlassEmail({
-  label = "Email address",
+  label = "your@email.com",
 }: { label?: string } = {}) {
   const [value, set] = useState("");
   return (
@@ -20,7 +20,7 @@ export default function GlassEmail({
 }
 `}</style>
       <label>
-        <b aria-hidden="true">@</b>
+        <b aria-hidden="true">✉</b>
         <input
           type="email"
           aria-label={label}

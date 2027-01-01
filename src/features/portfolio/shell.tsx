@@ -81,8 +81,9 @@ export function Shell({
   locale: Locale;
   children: React.ReactNode;
 }) {
+  const library=usePathname()===href(locale,"components")
   return (
-    <ThemeProvider defaultTheme="dark" enableSystem={false}>
+    <ThemeProvider defaultTheme={library?"light":"dark"} enableSystem={false}>
       <NextIntlClientProvider locale={locale} messages={{}}>
         <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
           <a href="#main" className="skip">

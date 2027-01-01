@@ -69,6 +69,9 @@ export default function Workspace({
         <Link className="button" href={href(locale, "components")}>
           {fa ? "نمایش گالری" : "Browse gallery"}
         </Link>
+        <Link className="button" href={href(locale, "components") + "?html"}>
+          HTML / CSS
+        </Link>
         <button
           className={"button " + (free ? "primary" : "")}
           aria-pressed={free}

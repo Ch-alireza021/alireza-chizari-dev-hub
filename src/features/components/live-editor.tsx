@@ -4,9 +4,11 @@ import { useTheme } from "next-themes";
 export default function LiveEditor({
   code,
   onChange,
+  filePath = "/Example.tsx",
 }: {
   code: string;
   onChange: (value: string) => void;
+  filePath?: string;
 }) {
   const { resolvedTheme } = useTheme();
   return (
@@ -18,7 +20,7 @@ export default function LiveEditor({
       <CodeEditor
         initMode="immediate"
         code={code}
-        filePath="/Example.tsx"
+        filePath={filePath}
         showLineNumbers
         wrapContent
         onCodeUpdate={onChange}

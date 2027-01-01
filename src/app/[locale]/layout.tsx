@@ -5,6 +5,13 @@ import { hasLocale } from "next-intl";
 import { locales, profile } from "@/features/portfolio/content";
 import { Shell } from "@/features/portfolio/shell";
 import "../globals.css";
+import localFont from "next/font/local";
+
+const vazirmatn = localFont({
+  src: "../Vazirmatn.woff2",
+  weight: "100 900",
+  display: "swap",
+});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -42,7 +49,7 @@ export default async function Layout({
       dir={locale === "fa" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
-      <body>
+      <body className={locale === "fa" ? vazirmatn.className : undefined}>
         <Shell locale={locale}>{children}</Shell>
       </body>
     </html>

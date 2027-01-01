@@ -163,7 +163,7 @@ export const categories = {
 export const components = [
   {
     id: "neon-search",
-    name: { en: "Neon search", fa: "جست‌وجوی نئونی" },
+    name: { en: "Neon search", fa: "ورودی جستجو" },
     category: "inputs",
     preview: NeonSearch,
     usage: '<NeonSearch label="Search components" />',
@@ -171,11 +171,11 @@ export const components = [
   },
   {
     id: "shine-button",
-    name: { en: "Shine button", fa: "دکمه درخشان" },
+    name: { en: "Shine button", fa: "دکمه شروع" },
     category: "buttons",
     preview: ShineButton,
-    usage: '<ShineButton label="Upgrade" />',
-    props: { label: "string = Upgrade" },
+    usage: '<ShineButton label="Get Started" />',
+    props: { label: "string = Get Started" },
   },
   {
     id: "boarding-pass",
@@ -219,11 +219,11 @@ export const components = [
   },
   {
     id: "glass-email",
-    name: { en: "Glass email", fa: "ایمیل شیشه‌ای" },
+    name: { en: "Glass email", fa: "ورودی ایمیل" },
     category: "inputs",
     preview: GlassEmail,
-    usage: '<GlassEmail label="Email address" />',
-    props: { label: "string = Email address" },
+    usage: '<GlassEmail label="your@email.com" />',
+    props: { label: "string = your@email.com" },
   },
   {
     id: "arcade-button",
@@ -507,7 +507,7 @@ export const components = [
   },
   {
     id: "like-button",
-    name: { en: "Like button", fa: "دکمه پسند" },
+    name: { en: "Like button", fa: "دکمه لایک سه‌بعدی" },
     category: "buttons",
     preview: LikeButton,
     usage: '<LikeButton label="Like" />',

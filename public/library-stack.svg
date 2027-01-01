@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230">
+<defs>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#f8eeff"/><stop offset=".44" stop-color="#aa72ff"/><stop offset=".68" stop-color="#8841f8"/><stop offset="1" stop-color="#e4baff"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#faf5ff"/><stop offset=".15" stop-color="#9552f8"/><stop offset=".47" stop-color="#7331ec"/><stop offset=".5" stop-color="#d5afff"/><stop offset=".54" stop-color="#9451ff"/><stop offset=".96" stop-color="#ece1ff"/><stop offset="1" stop-color="#9148f6"/></linearGradient>
+ <filter id="blur" x="-60%" y="-80%" width="220%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+ <pattern id="grid" width="160" height="80" patternUnits="userSpaceOnUse"><path d="M0 0L160 80M160 0L0 80" fill="none" stroke="#9851ff" stroke-width=".8" stroke-dasharray="3 4"/></pattern>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset=".67" stop-color="white"/><stop offset="1"/></radialGradient>
+ <mask id="mask"><rect width="480" height="230" fill="url(#fade)"/></mask>
+ <path id="face" d="M-108 -8L-11 -59Q0 -65 11 -59L108 -8Q122 0 108 8L11 59Q0 65 -11 59L-108 8Q-122 0 -108 -8Z"/>
+ <g id="layer" stroke-width="1.5">
+ <use href="#face" fill="#7e32f7" transform="translate(0 26)" filter="url(#blur)" opacity=".6"/>
+ <path d="M-115 0V13Q-115 18 -108 21L-11 72Q0 78 11 72L108 21Q115 18 115 13V0Z" fill="url(#edge)" stroke="#eee1ff"/>
+ <use href="#face" fill="url(#glass)" stroke="#a06aff"/>
+ <use href="#face" transform="scale(.985 .97)" stroke="#fff" fill="none"/>
+ <use href="#face" transform="scale(.91 .89)" fill="#fff" opacity=".12"/>
+ </g>
+</defs>
+<g mask="url(#mask)" opacity=".65"><rect width="480" height="230" fill="url(#grid)"/><path d="M87 36V175M160 0V200M320 0V208M375 24V165" stroke="#ad75fc" stroke-dasharray="3 4"/></g>
+<g transform="translate(240 76)">
+ <use href="#layer" opacity=".33" transform="translate(0 65) scale(1.08)"/>
+ <use href="#layer" opacity=".65" transform="translate(0 51) scale(.66)"/>
+ <use href="#layer"/>
+ <path d="M-22 -13L-33 5L-14 14M21 -16L36 -7L23 7M7 -23L-3 23" stroke="#6120c1" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)" opacity=".45"/>
+ <path d="M-22 -13L-33 5L-14 14M21 -16L36 -7L23 7M7 -23L-3 23" stroke="white" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

@@ -51,7 +51,7 @@ export const copy = {
     projectDescription:
       "Explore the portfolio and the interactive tools built for this developer hub.",
     componentDescription:
-      "Pick a React component, edit its TypeScript source and see the result live.",
+      "Browse React and HTML/CSS components, edit the code and preview changes live.",
     playgroundDescription: "Edit a ready-made component or start a project in the free editor.",
     blogDescription: "Notes on building and maintaining web applications.",
     aboutDescription:
@@ -91,7 +91,7 @@ export const copy = {
     projectDescription:
       "با ساختار پورتفولیو و ابزارهای تعاملی این مجموعه آشنا شوید.",
     componentDescription:
-      "یک کامپوننت React انتخاب کنید، کد TypeScript آن را تغییر دهید و نتیجه را همان‌جا ببینید.",
+      "از میان نمونه‌های React و HTML/CSS انتخاب کنید، کد را تغییر دهید و نتیجه را همان‌جا ببینید.",
     playgroundDescription: "یک نمونهٔ آماده را تغییر دهید و نتیجه را زنده ببینید یا با ویرایشگر آزاد شروع کنید.",
     blogDescription: "یادداشت‌هایی دربارهٔ ساخت و نگهداری برنامه‌های وب.",
     aboutDescription:
